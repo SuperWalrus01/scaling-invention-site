@@ -217,31 +217,10 @@ export default function InfiniticsVisualizer() {
           </div>
         ))}
 
-        {/* Legend (overlay on larger screens) */}
-        <div className="absolute bottom-3 left-4 right-4 hidden sm:flex flex-wrap items-center justify-between gap-3 text-[0.7rem] sm:text-xs text-slate-200/90">
-          <div className="flex flex-wrap items-center gap-3">
-            <div className="flex items-center gap-1.5">
-              <span className="w-3 h-0.5 rounded-full bg-sky-400" />
-              <span className="text-center">New infections</span>
-            </div>
-            <div className="flex items-center gap-1.5">
-              <span className="w-3 h-0.5 rounded-full bg-rose-400" />
-              <span className="text-center">Detection & quarantine</span>
-            </div>
-            <div className="flex items-center gap-1.5">
-              <span className="w-3 h-0.5 rounded-full bg-amber-400" />
-              <span className="text-center">Recovery back to safe</span>
-            </div>
-            <div className="flex items-center gap-1.5">
-              <span className="w-3 h-0.5 rounded-full bg-slate-400" />
-              <span className="text-center">Permanently damaged systems</span>
-            </div>
-          </div>
-        </div>
       </motion.div>
 
-      {/* Legend below chart on mobile for a cleaner popup */}
-      <div className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[0.7rem] text-slate-200/90 sm:hidden">
+      {/* Legend below the chart, so it never covers a circle */}
+      <div className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[0.7rem] sm:text-xs text-slate-200/90">
         <div className="flex items-center gap-1.5">
           <span className="w-3 h-0.5 rounded-full bg-sky-400" />
           <span className="text-center">New infections</span>

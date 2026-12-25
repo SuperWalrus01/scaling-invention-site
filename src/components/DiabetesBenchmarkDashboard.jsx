@@ -192,7 +192,7 @@ export default function DiabetesBenchmarkDashboard() {
               <ResponsiveContainer width="100%" height="100%">
                 <RadarChart data={radarData} cx="50%" cy="50%" outerRadius="70%">
                   <PolarGrid stroke="rgba(148, 163, 184, 0.4)" />
-                  <PolarAngleAxis dataKey="metric" tick={{ fill: '#475569', fontSize: 10 }} />
+                  <PolarAngleAxis dataKey="metric" tick={{ fill: '#cbd5e1', fontSize: 10 }} />
                   <PolarRadiusAxis
                     angle={30}
                     domain={[0, 1]}
@@ -262,7 +262,7 @@ export default function DiabetesBenchmarkDashboard() {
               <YAxis
                 type="category"
                 dataKey="name"
-                tick={{ fill: '#475569', fontSize: 11 }}
+                tick={{ fill: '#cbd5e1', fontSize: 11 }}
                 width={90}
               />
               <Tooltip

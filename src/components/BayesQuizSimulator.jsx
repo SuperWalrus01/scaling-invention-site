@@ -46,19 +46,13 @@ export default function BayesQuizSimulator() {
 
     setStep((s) => s + 1);
 
-    setMean((prev) => {
-      const direction = isCorrect ? -1 : 1; // correct → easier (left), incorrect → harder (right)
-      const magnitude = 0.05 + confidence * 0.04;
-      return clamp(prev + direction * magnitude, 0.05, 0.95);
-    });
+    const direction = isCorrect ? -1 : 1; // correct → easier (left), incorrect → harder (right)
+    const newDifficulty = clamp(mean + direction * (0.05 + confidence * 0.04), 0.05, 0.95);
+    setMean(newDifficulty);
 
     setConfidence((c) => clamp(c + 0.08, 0, 1));
 
     const userId = generateUserId();
-    const newDifficulty = isCorrect
-      ? clamp(mean - (0.03 + confidence * 0.02), 0.05, 0.95)
-      : clamp(mean + (0.03 + confidence * 0.02), 0.05, 0.95);
-
     const entry = `${userId} answered ${isCorrect ? '✔ Correct' : '✖ Incorrect'} → Updating posterior → New difficulty: ${newDifficulty.toFixed(2)}`;
     setLogs((prev) => [...prev, entry]);
   }

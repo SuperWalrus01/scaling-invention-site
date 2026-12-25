@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect, useCallback, lazy, Suspense } from 'react';
+import { Component, useState, useMemo, useEffect, useCallback, lazy, Suspense } from 'react';
 import { AnimatePresence, MotionConfig } from 'framer-motion';
 import Navbar from './components/Navbar';
 import Profile from './components/Profile';
@@ -9,6 +9,32 @@ const Education = lazy(() => import('./components/Education'));
 const Projects = lazy(() => import('./components/Projects'));
 const Skills = lazy(() => import('./components/Skills'));
 const Leadership = lazy(() => import('./components/Leadership'));
+
+// If a section's file can't be fetched (a dropped connection, or a new version
+// of the site published meanwhile), the rest of the page stays usable.
+class SectionBoundary extends Component {
+  state = { failed: false };
+
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+
+  render() {
+    if (!this.state.failed) return this.props.children;
+    return (
+      <div role="alert" className="surface rounded-2xl p-6 max-w-md mx-auto text-center shadow-lg">
+        <p className="text-gray-800 mb-4">This section didn't load. Check your connection, then try again.</p>
+        <button
+          type="button"
+          onClick={() => window.location.reload()}
+          className="px-4 py-2 bg-primary-700 text-white rounded-full text-sm font-medium hover:bg-primary-800 transition-colors"
+        >
+          Try again
+        </button>
+      </div>
+    );
+  }
+}
 
 const TAB_IDS = ['profile', 'education', 'projects', 'skills', 'leadership'];
 
@@ -131,7 +157,7 @@ function App() {
         <main
           id="main-content"
           tabIndex={-1}
-          className="flex-1 flex flex-col px-4 sm:px-6 lg:px-8 pt-32 pb-4 sm:pb-10 focus:outline-none"
+          className="flex-1 flex flex-col px-4 sm:px-6 lg:px-8 pt-32 pb-20 sm:pb-10 focus:outline-none"
         >
           {/* flex-1 on the panel keeps the footer pinned to the bottom on short
               tabs, instead of stranding it halfway up an empty page. */}
@@ -142,9 +168,9 @@ function App() {
               aria-labelledby={`${activeTab}-tab`}
               tabIndex={-1}
             >
-              <Suspense fallback={null}>
-                {renderContent}
-              </Suspense>
+              <SectionBoundary key={activeTab}>
+                <Suspense fallback={null}>{renderContent}</Suspense>
+              </SectionBoundary>
             </div>
           </div>
 

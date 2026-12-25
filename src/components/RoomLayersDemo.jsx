@@ -38,7 +38,7 @@ export default function RoomLayersDemo() {
       {framed ? (
         <p className="text-sm text-gray-600">You are standing in it now. Close this and look around.</p>
       ) : (
-        <p className="text-sm text-gray-600">Best on a laptop or tablet: phones always get this plain version.</p>
+        <p className="text-sm text-gray-600">Best on a laptop or tablet. On a phone, press “See my 3D room” to go in.</p>
       )}
     </div>
   );

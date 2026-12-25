@@ -40,7 +40,7 @@ const script = (text, table) =>
 const convertMath = (body) => {
   let failed = false;
   const out = body
-    .replace(/\\([a-zA-Z]+)/g, (m, name) => SYMBOLS[name] ?? ((failed = true), m))
+    .replace(/\\([a-zA-Z]+)/g, (m, name) => symbol(name) ?? ((failed = true), m))
     .replace(/([\^_])(\{[^}]*\}|.)/g, (m, op, arg) => {
       const inner = arg.startsWith('{') ? arg.slice(1, -1) : arg;
       const res = script(inner, op === '^' ? SUP : SUB);
@@ -49,6 +49,9 @@ const convertMath = (body) => {
     });
   return failed ? null : out;
 };
+
+// Own entries only, so \constructor and \toString don't find JavaScript's own.
+const symbol = (name) => (Object.hasOwn(SYMBOLS, name) ? SYMBOLS[name] : undefined);
 
 // Returns { from, to, note } for the token just before the caret, or null.
 const convertToken = (before) => {
@@ -93,7 +96,7 @@ const convertToken = (before) => {
   m = before.match(/(?:^|\s)\\([a-zA-Z]+)$/);
   if (m) {
     const from = `\\${m[1]}`;
-    if (SYMBOLS[m[1]]) return { from, to: SYMBOLS[m[1]] };
+    if (symbol(m[1])) return { from, to: symbol(m[1]) };
     return { from, to: null, note: `Left as typed: ${from} isn't in this demo's table.` };
   }
 
@@ -204,7 +207,7 @@ export default function LatexSquigglyDemo() {
           autoCapitalize="off"
           autoCorrect="off"
           aria-label="LaTeX Squiggly demo text box"
-          className="w-full resize-none rounded-xl border border-slate-700 bg-slate-900/80 px-3 py-2.5 pr-9 text-sm sm:text-base text-slate-50 font-mono leading-relaxed focus:outline-none focus:border-orange-400/70 focus:ring-2 focus:ring-orange-400/20"
+          className="w-full resize-none rounded-xl border border-slate-700 bg-slate-900/80 px-3 py-2.5 pr-9 text-base text-slate-50 font-mono leading-relaxed focus:outline-none focus:border-orange-400/70 focus:ring-2 focus:ring-orange-400/20"
         />
         <button
           type="button"
@@ -237,7 +240,7 @@ export default function LatexSquigglyDemo() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -4 }}
             transition={{ duration: 0.2 }}
-            className="text-[0.7rem] sm:text-xs text-slate-200 leading-relaxed"
+            className="min-w-0 [overflow-wrap:anywhere] text-[0.7rem] sm:text-xs text-slate-200 leading-relaxed"
           >
             {log ? (
               <>

@@ -74,7 +74,12 @@ export const ModalBody = ({ children, className }) => {
   const { open, setOpen, setSettled } = useModal();
 
   useEffect(() => {
-    document.body.style.overflow = open ? 'hidden' : 'auto';
+    if (!open) return undefined;
+    document.body.style.overflow = 'hidden';
+    // Runs on closing, and also if the page changes while the pop-up is open.
+    return () => {
+      document.body.style.overflow = '';
+    };
   }, [open]);
 
   // Fallback in case onAnimationComplete never fires (interrupted animation,
@@ -87,6 +92,7 @@ export const ModalBody = ({ children, className }) => {
 
   const modalRef = useRef(null);
   useOutsideClick(modalRef, () => setOpen(false), open);
+  useDialogKeys(modalRef, () => setOpen(false), open);
 
   return ReactDOM.createPortal(
     <AnimatePresence>
@@ -101,8 +107,11 @@ export const ModalBody = ({ children, className }) => {
           <Overlay />
           <motion.div
             ref={modalRef}
+            role="dialog"
+            aria-modal="true"
+            tabIndex={-1}
             className={cn(
-              'min-h-[50%] max-h-[90%] md:max-w-[40%] bg-white border border-gray-100 md:rounded-2xl relative z-50 flex flex-col flex-1 overflow-hidden',
+              'min-h-[50%] max-h-[90%] md:max-w-[40%] bg-white border border-gray-100 md:rounded-2xl relative z-50 flex flex-col flex-1 overflow-hidden outline-none',
               className
             )}
             style={{ willChange: 'transform, opacity' }}
@@ -167,8 +176,14 @@ const Overlay = ({ className }) => {
 const CloseIcon = () => {
   const { setOpen } = useModal();
   return (
-    <button onClick={() => setOpen(false)} className="absolute top-4 right-4 group">
+    <button
+      type="button"
+      onClick={() => setOpen(false)}
+      aria-label="Close"
+      className="absolute top-2 right-2 z-10 p-2.5 rounded-full bg-white/80 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+    >
       <svg
+        aria-hidden="true"
         xmlns="http://www.w3.org/2000/svg"
         width="24"
         height="24"
@@ -186,6 +201,49 @@ const CloseIcon = () => {
       </svg>
     </button>
   );
+};
+
+const FOCUSABLE =
+  'a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), video[controls], [tabindex]:not([tabindex="-1"])';
+
+/** Escape closes, Tab stays inside, and focus goes back to the button that opened it. */
+const useDialogKeys = (ref, close, open) => {
+  const latest = useRef(close);
+  latest.current = close;
+  useEffect(() => {
+    if (!open) return undefined;
+    const box = ref.current;
+    const before = document.activeElement;
+    const title = box?.querySelector('h3, h4');
+    if (title) box.setAttribute('aria-label', title.textContent);
+    box?.focus({ preventScroll: true });
+    const onKey = (event) => {
+      if (event.key === 'Escape') {
+        event.stopPropagation();
+        latest.current();
+        return;
+      }
+      if (event.key !== 'Tab' || !box) return;
+      const items = [...box.querySelectorAll(FOCUSABLE)].filter((el) => el.getClientRects().length);
+      if (!items.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      const at = document.activeElement;
+      if (event.shiftKey ? at === first || at === box || !box.contains(at) : at === last || !box.contains(at)) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
+      }
+    };
+    // The 3D room asks an open pop-up to close before it opens another project.
+    const onAsk = () => latest.current();
+    document.addEventListener('keydown', onKey);
+    document.addEventListener('kj-close', onAsk);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.removeEventListener('kj-close', onAsk);
+      if (before instanceof HTMLElement && before.isConnected) before.focus({ preventScroll: true });
+    };
+  }, [ref, open]);
 };
 
 export const useOutsideClick = (ref, callback, enabled = true) => {

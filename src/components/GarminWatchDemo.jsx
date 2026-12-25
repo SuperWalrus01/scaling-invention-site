@@ -86,7 +86,7 @@ export default function GarminWatchDemo() {
         </h4>
       </div>
 
-      <div className="flex flex-col sm:flex-row items-center gap-5 sm:gap-7">
+      <div className="flex flex-col lg:flex-row items-center gap-5 lg:gap-7">
         <svg
           viewBox="-22 -22 304 304"
           className="w-60 h-60 sm:w-72 sm:h-72 shrink-0"

@@ -759,7 +759,7 @@ export default function Projects() {
                         </div>
                         <h4 className="text-xl font-bold text-gray-900 dark:text-neutral-100">GitHub</h4>
                         <p className="text-sm text-gray-600 dark:text-neutral-400 max-w-xs">
-                          My GitHub profile is currently being set up. Check back soon to see my latest projects and contributions!
+                          The code for this project isn't ready on GitHub yet.
                         </p>
                       </div>
                     </ModalContent>
