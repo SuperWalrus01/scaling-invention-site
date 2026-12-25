@@ -14,6 +14,9 @@
 
 - **University of Warwick — BSc Mathematics and Statistics** (September 2026 – June 2029, current).
   Awarded the Global Excellence Scholarship.
+  First-year modules: Sets and Numbers, Mathematical Analysis 1 and 2, Mathematical Methods and
+  Modelling 1 and 2, Probability 1 and 2, Linear Algebra, Introduction to Statistical Modelling,
+  Programming for Scientists.
 - **University of Warwick — Foundation in Mathematics & Statistics** (September 2025 – June 2026).
   Overall grade 93. Global Excellence Scholarship.
 - **Canisius College, Jakarta — High School Diploma, Natural Sciences** (July 2022 – May 2025).
@@ -46,6 +49,13 @@
   https://github.com/SuperWalrus01/LaTeX-Squiggly/releases; Chrome Web Store:
   https://chromewebstore.google.com/detail/ojpadebobipacpolocdfolelplfinanb; live demo:
   https://superwalrus01.github.io/LaTeX-Squiggly/
+- **Garmin Watch Face.** A watch face for the Garmin fēnix 7 Pro showing live buses between Coventry
+  and the University of Warwick next to a calendar. Written in Monkey C, with a Python server on
+  Vercel that reads the live transport feed and the university timetable and sends the watch a small
+  summary. Live, timetable-only and out-of-date times are drawn differently. 145 server tests.
+- **Personal Website.** This portfolio as a 3D model of Keenan's actual room that visitors walk through
+  in the browser, with working pages on the monitor and laptop, and a plain version for phones. About
+  500,000 triangles in a download of about 4 MB. Built with Three.js, TypeScript, Astro and React.
 - **Diabetes Prediction.** Benchmarking study of supervised learning algorithms for predicting
   diabetes onset from clinical measurements, comparing logistic regression, decision trees, random
   forests, SVMs, and gradient boosting under cross-validation, with feature-importance analysis.

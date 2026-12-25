@@ -2,6 +2,7 @@ import { useState, useMemo, useEffect, useCallback, lazy, Suspense } from 'react
 import { AnimatePresence, MotionConfig } from 'framer-motion';
 import Navbar from './components/Navbar';
 import Profile from './components/Profile';
+import RoomLink from './components/RoomLink';
 import SplashScreen from './components/SplashScreen';
 
 const Education = lazy(() => import('./components/Education'));
@@ -125,6 +126,7 @@ function App() {
         </a>
 
         <Navbar activeTab={activeTab} setActiveTab={selectTab} />
+        <RoomLink activeTab={activeTab} />
 
         <main
           id="main-content"

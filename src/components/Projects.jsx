@@ -18,6 +18,8 @@ import {
 // warm the chunk (fetch + evaluate) before the modal ever opens.
 const visualizerLoaders = {
   'latex-squiggly': () => import('./LatexSquigglyDemo'),
+  'garmin-watch': () => import('./GarminWatchDemo'),
+  'personal-website': () => import('./RoomLayersDemo'),
   'bayesquiz-sim': () => import('./BayesQuizSimulator'),
   'proofly': () => import('./ProoflyStackTracer'),
   'infinitics-8': () => import('./InfiniticsVisualizer'),
@@ -162,6 +164,122 @@ const projects = [
           </a>
           .
         </p>
+      </>
+    ),
+  },
+  {
+    id: 'garmin-watch',
+    title: 'Garmin Watch Face',
+    description: 'A watch face for my Garmin fēnix 7 Pro that shows live buses between Coventry and the University of Warwick next to my calendar. One look tells me how long until the bus, when it gets me there, and what I have on next.',
+    impact: 'Boils a live feed of over a megabyte down to a summary small enough for a watch, with 145 automated server tests.',
+    tags: ['Monkey C', 'Python', 'Garmin Connect IQ', 'Vercel'],
+    github: null, // the repository is private
+    details: (
+      <>
+        <h4 className="text-sm sm:text-base font-semibold text-gray-900 mb-1">Overview</h4>
+        <p>
+          Checking a bus app means taking out a phone. This puts the answer on my wrist: a coloured bar
+          with the route, the minutes to go and the time I would arrive, and under it the next event in
+          my calendar with a countdown. A second app, Bus Board, lists every stop and route I use on one
+          screen.
+        </p>
+
+        <h4 className="text-sm sm:text-base font-semibold text-gray-900 mt-3 mb-1">Design principles</h4>
+        <ul className="list-disc pl-4 space-y-1">
+          <li>
+            Be honest about the data. A live prediction fills the bar, a timetabled bus only outlines it, and
+            old data turns it grey and says how many minutes old it is.
+          </li>
+          <li>
+            Readable in a glance. Each main route has its own colour, and the watch picks whichever bus gets me
+            there first unless I choose one myself.
+          </li>
+          <li>
+            Easy on the battery. The screen redraws once a minute, and the watch only asks for new times often
+            when I am likely to be travelling.
+          </li>
+        </ul>
+
+        <h4 className="text-sm sm:text-base font-semibold text-gray-900 mt-3 mb-1">Engineering</h4>
+        <ul className="list-disc pl-4 space-y-1">
+          <li>
+            The live feed from Transport for West Midlands is over a megabyte, and a watch face can only take in
+            about 8 KB. A Python server on Vercel reads the feed, keeps the few buses that matter, and sends
+            the watch a tiny summary.
+          </li>
+          <li>
+            The feed doesn't say which direction a bus is going, so the server works it out from the published
+            timetable, which a daily job keeps up to date.
+          </li>
+          <li>
+            Changes are planned too: if I need two buses, the first one only appears if it arrives in time to
+            catch the second.
+          </li>
+          <li>
+            My university timetable lists a lecture twice when it has an overflow room. The server merges the
+            copies, flags real clashes, and combines the result with my personal calendar.
+          </li>
+          <li>
+            If the live feed goes down, the server falls back to its last good answer or the timetable, and
+            marks it. A daily check emails me if something breaks.
+          </li>
+        </ul>
+
+        <h4 className="text-sm sm:text-base font-semibold text-gray-900 mt-3 mb-1">Try it</h4>
+        <p>The demo below follows the watch face's real layout, with made-up times.</p>
+      </>
+    ),
+  },
+  {
+    id: 'personal-website',
+    title: 'Personal Website',
+    description: 'A portfolio you walk through. It is a 3D model of my actual room: you come in through the door, my projects run on the monitor, my skills are in the wardrobe and I wave back from the mirror. If you got here through the door, you are looking at it right now.',
+    impact: 'About 500,000 triangles in a download of about 4 MB, running in an ordinary browser with nothing to install.',
+    tags: ['Three.js', 'TypeScript', 'Astro', 'React', 'GLSL'],
+    github: null, // no public repository
+    details: (
+      <>
+        <h4 className="text-sm sm:text-base font-semibold text-gray-900 mb-1">Overview</h4>
+        <p>
+          Most portfolios are a page you scroll. I wanted one you visit, so I modelled my room and put each part
+          of my work where it belongs: books for my studies, trophies for my results, and working screens for my
+          projects and clubs. Press an object to pick it up and turn it around.
+        </p>
+
+        <h4 className="text-sm sm:text-base font-semibold text-gray-900 mt-3 mb-1">Design principles</h4>
+        <ul className="list-disc pl-4 space-y-1">
+          <li>
+            The room should help you find things, not hide them. The menu is always there, and every stop has its
+            own link.
+          </li>
+          <li>
+            Nobody is forced into 3D. There is a plain version of the whole site, and phones open it first, with a button into the room.
+          </li>
+          <li>Keep the real room private. The view, papers and anything personal are left out of the model.</li>
+        </ul>
+
+        <h4 className="text-sm sm:text-base font-semibold text-gray-900 mt-3 mb-1">Engineering</h4>
+        <ul className="list-disc pl-4 space-y-1">
+          <li>
+            The light is worked out in advance. A script follows rays from the lamps around the room and saves the
+            result, so your computer only has to draw it.
+          </li>
+          <li>
+            The screens are real. The monitor and the laptop show live pages of this site, lined up with the
+            glass, so you can scroll and press them.
+          </li>
+          <li>
+            The mirror draws the room a second time from the other side, with a character who stands where you
+            stand.
+          </li>
+          <li>
+            Every walk between stops is tested automatically, so the camera never goes through the furniture. On a
+            slow computer the picture gets simpler to stay smooth.
+          </li>
+        </ul>
+
+        <h4 className="text-sm sm:text-base font-semibold text-gray-900 mt-3 mb-1">Look underneath</h4>
+        <p>Drag the slider to see the triangles behind the finished room.</p>
       </>
     ),
   },
@@ -598,7 +716,7 @@ export default function Projects() {
                   </ModalBody>
                 </Modal>
 
-                {project.github !== '#' ? (
+                {project.github === null ? null : project.github !== '#' ? (
                   <a
                     href={project.github}
                     target="_blank"

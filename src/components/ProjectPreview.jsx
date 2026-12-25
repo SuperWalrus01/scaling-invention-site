@@ -97,7 +97,54 @@ const CONVERSIONS = [
   { tex: '\\mathbb{R}', out: 'ℝ' },
 ];
 
+// The watch's bus bar: live is filled, timetable-only is outlined, old data is grey.
+const BARS_ON_WATCH = [
+  { route: '12X', mins: '6m', fill: '#0284c7', ink: '#ffffff' },
+  { route: '11', mins: '~9m', fill: '#ffffff', ink: '#0369a1' },
+  { route: '12X', mins: 'old 20m', fill: '#e2e8f0', ink: '#64748b' },
+];
+
 const previews = {
+  'garmin-watch': {
+    stretch: false,
+    art: (
+      <>
+        {BARS_ON_WATCH.map(({ route, mins, fill, ink }, i) => {
+          const x = 20 + i * 152;
+          const edge = i === 1 ? '#0284c7' : fill;
+          return (
+            <g key={mins}>
+              <rect x={x} y="19" width="136" height="34" rx="9" fill={fill} stroke={edge} strokeWidth="2" />
+              <rect x={x + 4} y="23" width="42" height="26" rx="6" fill={i === 1 ? '#0284c7' : '#0c4a6e'} fillOpacity={i === 2 ? 0.35 : 1} />
+              <text x={x + 25} y="41" textAnchor="middle" fontSize="13" fontWeight="700" fill="#ffffff">{route}</text>
+              <text x={x + 91} y="41.5" textAnchor="middle" fontSize={i === 2 ? 14 : 17} fontWeight="700" fill={ink}>{mins}</text>
+            </g>
+          );
+        })}
+      </>
+    ),
+  },
+
+  // A room seen from its doorway, with a screen, a shelf and a mirror.
+  'personal-website': {
+    stretch: false,
+    art: (
+      <>
+        <path d="M60 6H420L330 20H150Z" fill="#f0f9ff" />
+        <path d="M60 6L150 20V52L60 70Z" fill="#e0f2fe" />
+        <path d="M420 6L330 20V52L420 70Z" fill="#e0f2fe" />
+        <path d="M60 70L150 52H330L420 70Z" fill="#bae6fd" />
+        <path d="M60 6L150 20H330L420 6M60 70L150 52H330L420 70M150 20V52M330 20V52" fill="none" stroke="#7dd3fc" strokeWidth="1.5" />
+        <path d="M84 20L108 23V56L84 60Z" fill="#ffffff" stroke="#0c4a6e" strokeWidth="2.5" />
+        <rect x="208" y="25" width="64" height="20" rx="2" fill="#0284c7" stroke="#0c4a6e" strokeWidth="2.5" />
+        <path d="M240 45V51M226 52H254" stroke="#0c4a6e" strokeWidth="2.5" fill="none" />
+        <path d="M356 28L396 23M356 42L396 41" stroke="#0c4a6e" strokeWidth="3" fill="none" />
+        <circle cx="368" cy="22" r="4" fill="#d97706" />
+        <circle cx="384" cy="35.500" r="4" fill="#d97706" />
+      </>
+    ),
+  },
+
   'bayesquiz-sim': {
     stretch: true,
     art: (

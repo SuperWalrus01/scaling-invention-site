@@ -5,6 +5,11 @@ deployment:
     - /bin/cp -R index.html $DEPLOYPATH
     - /bin/cp -R assets $DEPLOYPATH
     - /bin/cp -R images $DEPLOYPATH
+    - /bin/cp -R _astro $DEPLOYPATH
+    - /bin/cp -R classic $DEPLOYPATH
+    - /bin/cp -R fonts $DEPLOYPATH
+    - /bin/cp -R room $DEPLOYPATH
+    - /bin/cp -R videos $DEPLOYPATH
     - /bin/cp -R robots.txt $DEPLOYPATH
     - /bin/cp -R sitemap.xml $DEPLOYPATH
     - /bin/cp -R llms.txt $DEPLOYPATH

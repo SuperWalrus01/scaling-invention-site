@@ -1,35 +1,30 @@
 #!/bin/bash
+# Builds the plain page (this folder) and the 3D room (its own folder), puts
+# both together here, and pushes. cPanel copies the result to the live site.
+set -e
+cd "$(dirname "$0")"
+SITE="$PWD"
+ROOM="${ROOM:-$HOME/Desktop/3d model/portfolio}"   # the 3D room's source, which is not in this public repo
 
-echo "🔧 Restoring Vite index.html template..."
-cp index.vite.html index.html
+[ -d "$ROOM" ] || { echo "❌ 3D room folder not found: $ROOM"; exit 1; }
 
-echo "🧹 Cleaning old build..."
-rm -rf dist assets
-
-echo "🔨 Building site..."
+echo "🔨 Building the plain page..."
 npm run build
 
-echo "📂 Syncing dist to root assets/index.html..."
-mkdir -p assets
-cp -R dist/assets/* assets/
-cp dist/index.html index.html
+echo "🚪 Building the 3D room with it..."
+(cd "$ROOM" && export CLASSIC="$SITE" && node tools/classic.mjs && node tools/words.mjs && npm run build)
 
-echo "🖼️ Syncing static images..."
-mkdir -p images
-cp -R public/images/* images/
+echo "📂 Copying the finished site here..."
+for d in _astro assets classic favicons fonts images room videos; do
+  rsync -a --delete --exclude .DS_Store "$ROOM/dist/$d/" "$d/"
+done
+for f in index.html llms.txt manifest.webmanifest robots.txt sitemap.xml sw.js; do
+  cp "$ROOM/dist/$f" "$f"
+done
 
-echo "🎬 Syncing videos..."
-mkdir -p videos
-cp -R public/videos/* videos/
-
-echo "📄 Copying PWA files (manifest & service worker)..."
-cp dist/manifest.webmanifest manifest.webmanifest 2>/dev/null || true
-cp dist/sw.js sw.js 2>/dev/null || true
+if [ "$1" = "--no-push" ]; then echo "✅ Built. Nothing committed or pushed."; exit 0; fi
 
 echo "📦 Committing changes..."
-# Stage everything: the old list covered only build output, so source changes
-# (src/, vite.config.js, tailwind.config.js, .cpanel.yml) were left behind and
-# the repo drifted out of sync with the deployed bundle. dist/ is gitignored.
 git add -A
 git commit -m "Deploy: $(date '+%Y-%m-%d %H:%M:%S')"
 

@@ -15,6 +15,30 @@ const activities = [
   'Badminton Team Member (School Team A)',
 ];
 
+// By name only, from the university's timetable for 2026-27.
+const modules = [
+  {
+    title: 'First year, Term 1',
+    list: [
+      'Sets and Numbers',
+      'Mathematical Analysis 1',
+      'Mathematical Methods and Modelling 1',
+      'Probability 1',
+    ],
+  },
+  {
+    title: 'First year, Term 2',
+    list: [
+      'Linear Algebra',
+      'Mathematical Analysis 2',
+      'Mathematical Methods and Modelling 2',
+      'Probability 2',
+      'Introduction to Statistical Modelling',
+      'Programming for Scientists',
+    ],
+  },
+];
+
 const education = [
   {
     id: 'warwick-bsc',
@@ -31,6 +55,7 @@ const education = [
         className: 'bg-yellow-400 text-yellow-900',
       },
     ],
+    groups: modules,
   },
   {
     id: 'warwick-foundation',
@@ -70,6 +95,7 @@ const education = [
 
 export default function Education() {
   const [showActivities, setShowActivities] = useState(false);
+  const [showModules, setShowModules] = useState(true);
 
   return (
     <Section className="max-w-4xl mx-auto px-4">
@@ -133,6 +159,49 @@ export default function Education() {
                     );
                   })}
                 </div>
+
+            {/* Modules Accordion */}
+            {item.groups && (
+              <div className="mt-5">
+                <button
+                  onClick={() => setShowModules(!showModules)}
+                  aria-expanded={showModules}
+                  className="flex items-center gap-2 text-primary-700 font-medium hover:text-primary-800 transition-colors"
+                >
+                  <span>Modules</span>
+                  <motion.div
+                    initial={false}
+                    animate={{ rotate: showModules ? 180 : 0 }}
+                    transition={{ duration: 0.3 }}
+                  >
+                    <ChevronDown className="w-4 h-4" />
+                  </motion.div>
+                </button>
+
+                <motion.div
+                  initial={false}
+                  animate={{ height: showModules ? 'auto' : 0, opacity: showModules ? 1 : 0 }}
+                  transition={{ duration: 0.3 }}
+                  className="overflow-hidden"
+                >
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6 pt-4">
+                    {item.groups.map((group) => (
+                      <div key={group.title}>
+                        <h4 className="text-sm font-semibold text-gray-900 mb-2">{group.title}</h4>
+                        <ul className="space-y-2">
+                          {group.list.map((name) => (
+                            <li key={name} className="flex items-start gap-2 text-sm text-gray-700">
+                              <span className="text-primary-700" aria-hidden="true">•</span>
+                              <span>{name}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
+                </motion.div>
+              </div>
+            )}
 
             {/* Activities Accordion */}
             {item.activities && (

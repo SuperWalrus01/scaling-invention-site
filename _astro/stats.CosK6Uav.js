@@ -1,0 +1,4 @@
+function e(e){let t=document.createElement(`div`);t.id=`stats`,document.body.append(t);let n=0,r=performance.now(),i=0,a=0,o=0,s=e.texMB,c=e.texSizes,l=n=>{let r=e.info;t.textContent=`${n?n.toFixed(0)+` fps`:`idle`}  worst ${i.toFixed(0)} ms  cpu ${o.toFixed(1)} ms
+draw calls ${r.calls}  triangles ${r.tris.toLocaleString(`en`)}
+textures ${s.toFixed(1)} MB (${c.trim()})
+pixel ratio ${r.ratio}  step-down ${e.level}`,window.__stats={fps:n,worst:i,ms:o,...r,mb:s}};e.onFrame=e=>{let t=performance.now();a&&t-a<400?(i=Math.max(i,t-a),n++):(n=0,r=t),a=t,o=e,t-r>500&&(l(n*1e3/(t-r)),n=0,r=t,i=0)},setInterval(()=>{performance.now()-a>900&&(i=0,l(0))},1e3),l(0)}export{e as stats};
