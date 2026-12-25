@@ -40,7 +40,7 @@
   for University Admission), built solo end to end: React and Vite frontend, Supabase for the
   database, row-level security and authentication, and Stripe for subscription billing. Owned
   authentication, subscriptions, and deployment.
-- **LaTeX Squiggly.** A macOS menu bar app, Windows tray app and Chrome extension that turns LaTeX
+- **LaTeX Squiggly.** Published on the Chrome Web Store with 750+ installs. An open-source macOS menu bar app, Windows tray app and Chrome extension that turns LaTeX
   into Unicode as you type, in any app (`\alpha` then space becomes α). Covers 202 symbols plus
   superscripts, subscripts, fractions, roots and binomials, and stays quiet in TeX editors, code
   editors and terminals. The conversion engine is written in Swift; the C# and JavaScript ports
@@ -49,7 +49,7 @@
   https://github.com/SuperWalrus01/LaTeX-Squiggly/releases; Chrome Web Store:
   https://chromewebstore.google.com/detail/ojpadebobipacpolocdfolelplfinanb; live demo:
   https://superwalrus01.github.io/LaTeX-Squiggly/
-- **Garmin Watch Face.** A watch face for the Garmin fēnix 7 Pro showing live buses between Coventry
+- **Garmin Watch Face.** Published on the Connect IQ Store. A watch face for the Garmin fēnix 7 Pro showing live buses between Coventry
   and the University of Warwick next to a calendar. Written in Monkey C, with a Python server on
   Vercel that reads the live transport feed and the university timetable and sends the watch a small
   summary. Live, timetable-only and out-of-date times are drawn differently. 145 server tests.

@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { ExternalLink, Award, Info, Github, Download, Puzzle } from 'lucide-react';
+import { ExternalLink, Award, Info, Github, Download } from 'lucide-react';
 import { lazy, Suspense, useEffect } from 'react';
 import Section from './Section';
 import ProjectPreview from './ProjectPreview';
@@ -63,16 +63,18 @@ const projects = [
     title: 'LaTeX Squiggly',
     logo: '/images/latex-squiggly-mark.png',
     description: 'A macOS, Windows and Chrome tool that turns LaTeX into Unicode as you type. Type \\alpha, press space, and it becomes α in any app, as real text rather than an image. Covers 202 symbols plus superscripts, subscripts, fractions, roots and binomials.',
-    impact: 'One Swift engine ported to C# and JavaScript, with all three checked against the same 2,030 test fragments.',
+    impact: 'Published on the Chrome Web Store with 750+ installs. One Swift engine ported to C# and JavaScript, checked against the same 2,030 test fragments.',
     tags: ['Swift', 'C# / .NET', 'Chrome Extension', 'Cross-Platform'],
     github: 'https://github.com/SuperWalrus01/LaTeX-Squiggly',
     download: 'https://github.com/SuperWalrus01/LaTeX-Squiggly/releases',
-    chromeStore: 'https://chromewebstore.google.com/detail/ojpadebobipacpolocdfolelplfinanb',
+    installs: '750+ installs',
+    store: { name: 'Chrome Web Store', url: 'https://chromewebstore.google.com/detail/ojpadebobipacpolocdfolelplfinanb' },
     details: (
       <>
         <h4 className="text-sm sm:text-base font-semibold text-gray-900 mb-1">Overview</h4>
         <p>
-          You can't paste LaTeX into Slack, an email subject or a comment box. LaTeX Squiggly lets
+          <strong>Published on the Chrome Web Store, with 750+ installs.</strong> It is open source and made for
+          maths students who want to type maths inline. You can't paste LaTeX into Slack, an email subject or a comment box. LaTeX Squiggly lets
           you type it anyway: type <code>\alpha</code> and press space, and the letters you just
           typed become α, right where you typed them. <code>$x^2$</code> becomes x²,{' '}
           <code>\frac{'{3}{7}'}</code> becomes ³⁄₇, and <code>\mathbb{'{R}'}</code> becomes ℝ. The
@@ -171,14 +173,15 @@ const projects = [
     id: 'garmin-watch',
     title: 'Garmin Watch Face',
     description: 'A watch face for my Garmin fēnix 7 Pro that shows live buses between Coventry and the University of Warwick next to my calendar. One look tells me how long until the bus, when it gets me there, and what I have on next.',
-    impact: 'Boils a live feed of over a megabyte down to a summary small enough for a watch, with 145 automated server tests.',
+    impact: 'Published on the Connect IQ Store. Its server cuts a live feed of over a megabyte down to fit in 8 KB, with 145 automated tests.',
     tags: ['Monkey C', 'Python', 'Garmin Connect IQ', 'Vercel'],
+    store: { name: 'Connect IQ Store' }, // add url when there is a link to the listing
     github: null, // the repository is private
     details: (
       <>
         <h4 className="text-sm sm:text-base font-semibold text-gray-900 mb-1">Overview</h4>
         <p>
-          Checking a bus app means taking out a phone. This puts the answer on my wrist: a coloured bar
+          <strong>Published on the Connect IQ Store.</strong> Checking a bus app means taking out a phone. This puts the answer on my wrist: a coloured bar
           with the route, the minutes to go and the time I would arrive, and under it the next event in
           my calendar with a countdown. A second app, Bus Board, lists every stop and route I use on one
           screen.
@@ -245,6 +248,19 @@ const projects = [
           of my work where it belongs: books for my studies, trophies for my results, and working screens for my
           projects and clubs. Press an object to pick it up and turn it around.
         </p>
+
+        <h4 className="text-sm sm:text-base font-semibold text-gray-900 mt-3 mb-1">Take the tour</h4>
+        <video
+          className="w-full aspect-video rounded-xl bg-gray-900 shadow-sm"
+          src="/videos/room-tour.mp4"
+          poster="/videos/room-tour-poster.jpg"
+          controls
+          playsInline
+          preload="metadata"
+        >
+          Your browser can't play this video.{' '}
+          <a href="/videos/room-tour.mp4">Download it instead</a>.
+        </video>
 
         <h4 className="text-sm sm:text-base font-semibold text-gray-900 mt-3 mb-1">Design principles</h4>
         <ul className="list-disc pl-4 space-y-1">
@@ -621,29 +637,6 @@ export default function Projects() {
 
               <div className="flex items-start justify-between gap-3 mb-1.5 sm:mb-2.5">
                 <h3 className="text-lg sm:text-xl font-semibold">{project.title}</h3>
-                {'chromeStore' in project &&
-                  (project.chromeStore ? (
-                    <a
-                      href={project.chromeStore}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="shrink-0 mt-0.5 inline-flex items-center gap-1.5 px-2.5 py-1 border border-gray-300 text-gray-700 bg-white/70 rounded-full text-[0.7rem] font-semibold hover:bg-white hover:border-gray-400 transition-colors"
-                    >
-                      <Puzzle className="w-3.5 h-3.5" aria-hidden="true" />
-                      Chrome Web Store
-                    </a>
-                  ) : (
-                    <span
-                      className="shrink-0 mt-0.5 inline-flex items-center gap-1.5 pl-2.5 pr-1 py-1 border border-dashed border-gray-300 text-gray-400 bg-white/40 rounded-full text-[0.7rem] font-semibold cursor-not-allowed select-none"
-                      title="Awaiting Chrome Web Store approval"
-                    >
-                      <Puzzle className="w-3.5 h-3.5" aria-hidden="true" />
-                      Chrome Web Store
-                      <span className="px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-700 text-[0.6rem]">
-                        Pending
-                      </span>
-                    </span>
-                  ))}
                 {project.award && (
                   <span className="shrink-0 mt-0.5 inline-flex items-center gap-1.5 pl-1.5 pr-2.5 py-1 bg-yellow-400 text-yellow-900 rounded-full text-[0.7rem] font-bold shadow-sm">
                     <Award className="w-3.5 h-3.5" aria-hidden="true" />
@@ -651,6 +644,31 @@ export default function Projects() {
                   </span>
                 )}
               </div>
+              {project.store && (
+                <div className="flex flex-wrap items-center gap-2 mb-3">
+                  {project.installs && (
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-700 text-white rounded-full text-sm font-bold shadow-sm">
+                      <Download className="w-4 h-4" aria-hidden="true" />
+                      {project.installs}
+                    </span>
+                  )}
+                  {project.store.url ? (
+                    <a
+                      href={project.store.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-3 py-1 border border-emerald-600/40 text-emerald-800 bg-emerald-50 rounded-full text-xs font-semibold hover:bg-white hover:border-emerald-600 transition-colors"
+                    >
+                      Published on the {project.store.name}
+                      <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                    </a>
+                  ) : (
+                    <span className="inline-flex items-center px-3 py-1 border border-emerald-600/40 text-emerald-800 bg-emerald-50 rounded-full text-xs font-semibold">
+                      Published on the {project.store.name}
+                    </span>
+                  )}
+                </div>
+              )}
               <p className="text-gray-600 text-sm mb-3 leading-relaxed">
                 {project.description}
               </p>
